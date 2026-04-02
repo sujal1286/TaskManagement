@@ -1,0 +1,279 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Task Management API",
+    "description": "REST API for managing tasks, built with Express, Drizzle ORM, and MySQL.",
+    "version": "1.0.0"
+  },
+  "host": "localhost:9000",
+  "basePath": "/",
+  "tags": [
+    {
+      "name": "Health",
+      "description": "Application health-check endpoints"
+    },
+    {
+      "name": "Tasks",
+      "description": "Task management endpoints"
+    }
+  ],
+  "schemes": [
+    "http"
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/health/": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Basic health check",
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/health/detailed": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Detailed health check",
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/": {
+      "get": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Fetch all tasks",
+        "description": "Returns every stored task ordered by latest created first.",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Create a task",
+        "description": "Creates a new task with a required title and optional metadata.",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateTaskRequest"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/{taskId}": {
+      "get": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Fetch a single task",
+        "description": "",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Update task details",
+        "description": "Allows editing title, description, category, and due date.",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpdateTaskRequest"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Delete a task",
+        "description": "",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/{taskId}/complete": {
+      "patch": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Mark a task as completed",
+        "description": "Rejects the request when the task is already completed.",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Task": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "number",
+          "example": 1
+        },
+        "title": {
+          "type": "string",
+          "example": "Prepare internship assignment"
+        },
+        "description": {
+          "type": "string",
+          "example": "Build the task management API and polish the README."
+        },
+        "status": {
+          "type": "string",
+          "example": "pending"
+        },
+        "category": {
+          "type": "string",
+          "example": "Interview"
+        },
+        "dueDate": {
+          "type": "string",
+          "example": "2026-04-10T09:00:00.000Z"
+        },
+        "completedAt": {},
+        "createdAt": {
+          "type": "string",
+          "example": "2026-04-03T08:30:00.000Z"
+        },
+        "updatedAt": {
+          "type": "string",
+          "example": "2026-04-03T08:30:00.000Z"
+        }
+      }
+    },
+    "CreateTaskRequest": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "example": "Prepare internship assignment"
+        },
+        "description": {
+          "type": "string",
+          "example": "Build the task management API and polish the README."
+        },
+        "category": {
+          "type": "string",
+          "example": "Interview"
+        },
+        "dueDate": {
+          "type": "string",
+          "example": "2026-04-10T09:00:00.000Z"
+        }
+      }
+    },
+    "UpdateTaskRequest": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "example": "Prepare internship assignment"
+        },
+        "description": {
+          "type": "string",
+          "example": "Finalize validation and Swagger docs."
+        },
+        "category": {
+          "type": "string",
+          "example": "Backend"
+        },
+        "dueDate": {
+          "type": "string",
+          "example": "2026-04-11T09:00:00.000Z"
+        }
+      }
+    }
+  }
+}
